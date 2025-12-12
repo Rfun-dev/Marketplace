@@ -1,26 +1,80 @@
-@import "tailwindcss";
+@import "tailwindcss/preflight";
+@tailwind utilities;
+@tailwind utilities;
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --foreground: #0f172a;
+  --muted: #6b7280;
+  --primary: #0f62fe; /* blue */
+  --primary-dark: #0b4ed1;
+  --accent: #ff8c00; /* orange */
+  --surface: #ffffff;
+  --card: #f8fafc;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #0b1220;
+    --foreground: #e6eef8;
+    --muted: #9aa8bd;
+    --primary: #3b82f6;
+    --accent: #ff8c00;
+    --surface: #071029;
+    --card: #07182a;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+html, body, #__next {
+  height: 100%;
 }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Global container utility */
+.container {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+/* Reusable components */
+.btn { /* kept minimal fallback for non-tailwind usage */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0.375rem;
+  font-weight: 600;
+}
+
+input[type="text"], input[type="search"], textarea {
+  border: 1px solid rgba(148,163,184,1);
+  border-radius: 0.375rem;
+  padding: 0.5rem 0.75rem;
+  background: white;
+  font-size: 0.875rem;
+  color: var(--foreground);
+  outline: none;
+}
+
+.card {
+  background-color: var(--card);
+  border-radius: 0.5rem;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+/* Small helpers */
+.icon-lg { font-size: 2.5rem; }
+.icon-xl { font-size: 4rem; }
+
